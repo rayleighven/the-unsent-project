@@ -71,11 +71,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </div>
       ) : null}
 
-      {filters.search ? (
+      {filters.search && letters.length > 0 ? (
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-lg text-ink">
-            {letters.length === 0 ? "No letters" : "Letters"} mentioning{" "}
-            <span className="italic">“{filters.search}”</span>
+            Letters mentioning <span className="italic">“{filters.search}”</span>
             {filters.mood ? <span className="text-ink-soft"> · </span> : null}
             {filters.mood ? (
               <span className="text-ink-soft">{MOOD_LABELS[filters.mood]}</span>
@@ -92,7 +91,11 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           <div className="paper p-8 text-center sm:p-12">
             {hasFilters ? (
               <>
-                <p className="font-serif text-xl text-ink">Nothing here matches that.</p>
+                <p className="font-serif text-xl text-ink">
+                  {filters.search
+                    ? `Nothing matches “${filters.search}”.`
+                    : "Nothing here matches that feeling yet."}
+                </p>
                 <p className="prose-note mx-auto mt-2 max-w-sm">
                   Try a different feeling, or a single word you&apos;d expect to find
                   inside the letter.
