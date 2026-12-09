@@ -38,6 +38,8 @@ const apiCsp = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Keeps local previews on 127.0.0.1 from tripping the dev cross-origin warning.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
   async headers() {
     return [
       {

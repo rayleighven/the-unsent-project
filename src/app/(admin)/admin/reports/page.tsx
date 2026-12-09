@@ -63,12 +63,14 @@ export default async function AdminReportsPage() {
 
                 <div className="mt-3 flex flex-wrap items-center gap-3">
                   <MoodBadgeList moods={letter.moodTags} />
-                  <Link
-                    href={`/letters/${letter.id}`}
-                    className="text-xs font-medium text-ink-soft underline decoration-line-strong underline-offset-2 hover:text-ink"
-                  >
-                    Public page
-                  </Link>
+                  {letter.status === "approved" ? (
+                    <Link
+                      href={`/letters/${letter.id}`}
+                      className="text-xs font-medium text-ink-soft underline decoration-line-strong underline-offset-2 hover:text-ink"
+                    >
+                      Public page
+                    </Link>
+                  ) : null}
                 </div>
 
                 <ol className="mt-4 space-y-2 border-t border-line/70 pt-3">

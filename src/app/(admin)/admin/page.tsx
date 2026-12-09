@@ -65,7 +65,7 @@ export default async function AdminQueuePage({ searchParams }: AdminPageProps) {
             Pending review
           </h2>
           <p className="text-sm text-ink-soft">
-            Oldest first · {pending.length} {pending.length === 1 ? "letter" : "letters"}
+            Priority flags first · {pending.length} {pending.length === 1 ? "letter" : "letters"}
           </p>
         </div>
 

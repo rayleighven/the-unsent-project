@@ -29,12 +29,14 @@ export function QueueCard({ letter }: { letter: PendingLetter }) {
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <MoodBadgeList moods={letter.moodTags} />
-        <Link
-          href={`/letters/${letter.id}`}
-          className="text-xs font-medium text-ink-soft underline decoration-line-strong underline-offset-2 hover:text-ink"
-        >
-          Public page
-        </Link>
+        {letter.status === "approved" ? (
+          <Link
+            href={`/letters/${letter.id}`}
+            className="text-xs font-medium text-ink-soft underline decoration-line-strong underline-offset-2 hover:text-ink"
+          >
+            Public page
+          </Link>
+        ) : null}
       </div>
 
       <div className="mt-3 rounded-sm border border-line/80 bg-paper/60 p-3">

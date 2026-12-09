@@ -23,8 +23,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
         <div>
-          <p className="eyebrow">Moderation</p>
-          <p className="font-serif text-2xl leading-tight">The Unsent Project</p>
+          <p className="eyebrow">The Unsent Project</p>
+          <h1 className="font-serif text-2xl leading-tight">Moderation</h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
