@@ -290,12 +290,15 @@ ever becomes visible.
 ## Tests
 
 ```bash
-pnpm test          # 69 tests, no database required
+pnpm test          # 78 tests, no database required
 pnpm test:watch
 ```
 
 Covered:
 
+- Submission pipeline: validation, rate limiting before bot verification,
+  Turnstile token forwarding, honeypot, hashed delete token, moderation flags
+  stored, crisis flag surfaced.
 - PII detection, including formats and non-matches.
 - Self-harm detection and the review orchestration (fail-open behaviour).
 - Status transitions and the action → status mapping.

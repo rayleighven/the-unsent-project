@@ -23,9 +23,7 @@ export async function reportLetterAction(formData: FormData): Promise<void> {
   if (!parsed.success) {
     const letterId = String(formData.get("letterId") ?? "");
     redirect(
-      /^[0-9a-f-]{36}$/i.test(letterId)
-        ? `/letters/${letterId}?report=invalid`
-        : "/?notice=empty",
+      /^[0-9a-f-]{36}$/i.test(letterId) ? `/letters/${letterId}?report=invalid` : "/",
     );
   }
 

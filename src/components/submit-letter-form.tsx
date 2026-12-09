@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useCallback, useState } from "react";
+import { useActionState, useCallback, useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { CrisisResources } from "@/components/crisis-resources";
 import { EnvelopeIcon } from "@/components/icons";
@@ -21,10 +21,22 @@ export function SubmitLetterForm({ turnstileSiteKey }: SubmitLetterFormProps) {
   const [selectedMoods, setSelectedMoods] = useState<Mood[]>([]);
   const [bodyLength, setBodyLength] = useState(0);
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  // Turnstile tokens are single-use: remount the widget after a failed send so
+  // the next attempt carries a fresh token instead of a spent one.
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const lastHandledState = useRef<SubmitLetterState>(state);
 
   const handleToken = useCallback((token: string | null) => {
     setTurnstileToken(token);
   }, []);
+
+  useEffect(() => {
+    if (state === lastHandledState.current) return;
+    lastHandledState.current = state;
+    if (state.status !== "error") return;
+    setTurnstileToken(null);
+    setTurnstileKey((key) => key + 1);
+  }, [state]);
 
   function toggleMood(mood: Mood) {
     setSelectedMoods((current) => {
@@ -196,7 +208,12 @@ export function SubmitLetterForm({ turnstileSiteKey }: SubmitLetterFormProps) {
         {turnstileSiteKey ? (
           <>
             <span className="field-label">Quick check</span>
-            <TurnstileWidget siteKey={turnstileSiteKey} onToken={handleToken} />
+            <input type="hidden" name="turnstileToken" value={turnstileToken ?? ""} />
+            <TurnstileWidget
+              key={turnstileKey}
+              siteKey={turnstileSiteKey}
+              onToken={handleToken}
+            />
             {waitingOnBotCheck ? (
               <p className="field-help">Complete this check to enable sending.</p>
             ) : null}
