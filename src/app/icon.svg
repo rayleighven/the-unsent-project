@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Unsent Project">
+  <rect width="64" height="64" rx="12" fill="#f6f1e7"/>
+  <rect x="13" y="9" width="38" height="46" rx="2" fill="#fdfaf3" stroke="#e2d7c4" stroke-width="2"/>
+  <rect x="13" y="9" width="3" height="46" fill="#b07964"/>
+  <path d="M23 22h18M23 30h18M23 38h11" stroke="#5f574c" stroke-width="2.5" stroke-linecap="round" opacity="0.55"/>
+</svg>
