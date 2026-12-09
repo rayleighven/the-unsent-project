@@ -1,6 +1,12 @@
 import "server-only";
 import { z } from "zod";
 
+/** Treat empty strings (common in `.env` files) as "not set". */
+const optionalEnv = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().min(1).optional(),
+);
+
 /**
  * Server environment contract.
  *
@@ -16,29 +22,34 @@ const serverEnvSchema = z
       .string()
       .min(1, "DATABASE_URL is required")
       .regex(/^postgres(ql)?:\/\//, "DATABASE_URL must be a postgres connection string"),
-    DATABASE_URL_UNPOOLED: z.string().min(1).optional(),
+    DATABASE_URL_UNPOOLED: optionalEnv,
 
     AUTH_SECRET: z.string().min(32, "AUTH_SECRET must be at least 32 characters"),
-    AUTH_URL: z.string().min(1).optional(),
+    AUTH_URL: optionalEnv,
     AUTH_TRUST_HOST: z.enum(["true", "false"]).optional(),
 
     IP_HASH_SECRET: z.string().min(32, "IP_HASH_SECRET must be at least 32 characters"),
 
-    OPENAI_API_KEY: z.string().min(1).optional(),
+    OPENAI_API_KEY: optionalEnv,
     OPENAI_MODERATION_MODEL: z.string().min(1).default("omni-moderation-latest"),
 
-    TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
-    NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+    TURNSTILE_SECRET_KEY: optionalEnv,
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: optionalEnv,
 
-    UPSTASH_REDIS_REST_URL: z.string().min(1).optional(),
-    UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+    UPSTASH_REDIS_REST_URL: optionalEnv,
+    UPSTASH_REDIS_REST_TOKEN: optionalEnv,
 
-    NEXT_PUBLIC_SITE_URL: z.string().min(1).optional(),
-    VERCEL_PROJECT_PRODUCTION_URL: z.string().min(1).optional(),
-    VERCEL_URL: z.string().min(1).optional(),
+    NEXT_PUBLIC_SITE_URL: optionalEnv,
+    VERCEL_PROJECT_PRODUCTION_URL: optionalEnv,
+    VERCEL_URL: optionalEnv,
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== "production") return;
+    // `next build` runs with NODE_ENV=production but without runtime secrets on
+    // CI. The strict checks are therefore enforced when the server actually
+    // starts (instrumentation.ts), not while bundling. The deployed runtime
+    // still refuses to boot without them.
+    if (process.env.NEXT_PHASE === "phase-production-build") return;
 
     // Production must not silently degrade to the insecure local fallbacks.
     if (!env.TURNSTILE_SECRET_KEY) {
